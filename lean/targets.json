@@ -24,6 +24,30 @@
           "value": "此问考察二元嵌入定理能在多大范围内推广到对称多线性乘法。自然基对混合输入施加恒等式，域的大小可以决定给定元数的所有乘法是否都满足这些恒等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Arity two and the zero-dimensional source are included. For a field of order q the pinned positive bound includes m = q. The explicit obstruction has m = 4 and q = 3.",
+        "correspondence": {
+          "conclusion": "For every such source there is a target with symmetric product and a Hamel natural basis, together with a same-field linear injection intertwining the products.",
+          "correspondence": "The universal binders are the source data. The target is existential, in Type 1 with basis index in Type 2. Its multilinearity, symmetry, natural basis and injective multiplicative map are expressed directly.",
+          "definitions": "Symmetric m-linear products model commutative m-ary algebras. A Hamel natural basis has zero product on every nonconstant basis tuple. The embedding is a same-field linear injection preserving all products.",
+          "hypotheses": "The arity is at least two. The scalar field is arbitrary and the source is finite-dimensional with symmetric product. Q4.7 says the arguments seem to extend ‘at least’ in characteristic zero or p > m.",
+          "reviewer": "site-review-0WPkmMCbX4IF564bICf1cokyhR62S6oU2nSvRHO5l9s",
+          "scope": "The submitted proposition records the broad embedding question. The adjacent characteristic qualification concerns the authors' proposed extension of their argument. The second interrogative of Q43 concerns graphs, automorphism group schemes and universality.",
+          "source_statement": "The embedding interrogative at arXiv:2609.32784v1, §4, Question 4.7, p. 11. Survey arXiv:2610.22248v1, §2.2.6, Question 43, p. 26, repeats it as the first interrogative and cites [42, Question 4.7]."
+        },
+        "dependencies": "Mathlib supplies vector spaces, finite dimension, multilinear maps and Hamel bases. At ae730907a652f2aa2eabd563a82c9a38e038b9d3 TrureTuring gives the finite-envelope equivalence, the unrestricted refutation, and the positive cases for infinite fields and m ≤ q.",
+        "domains": "The arities are natural numbers m ≥ 2. K and V are small types. The target carrier is Type 1 and its index is Type 2. The finite coordinate construction lifts these independently.",
+        "evidence": {
+          "audit_sha256": "eb9179e0f5dc46f501585e5286b15f61e0d7487dc09bf13dea1e95a10c2cf4c0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a4046cd76664308156eaecc7199fbb302a91fa0997996c4f0ac74efc82540202"
+        },
+        "nonvacuity": "The two-dimensional symmetric product over F₃ has evaluations e₀ and zero on the two exchange tuples. In every natural-basis target they coincide, so injectivity would be violated.",
+        "preparer": "site-publication-81a7f573b5fffd88ff775dc4f47ca97fab23dd99",
+        "reviewer": "site-review-0WPkmMCbX4IF564bICf1cokyhR62S6oU2nSvRHO5l9s",
+        "source_sha256": "b2ec5ceb3e571f4a40d5430ac66257037126794eccb99a886d6fc516e76cfc34",
+        "target_digest": "eac6cf6ccdcf412b59d717210048aef12f4d91757c3d61d986c811cd082403c7"
+      },
       "source": {
         "authors": [
           "Cristina Costoya",
@@ -36,7 +60,7 @@
         "revision": "81a7f573b5fffd88ff775dc4f47ca97fab23dd99",
         "sha256": "b2ec5ceb3e571f4a40d5430ac66257037126794eccb99a886d6fc516e76cfc34"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eac6cf6ccdcf412b59d717210048aef12f4d91757c3d61d986c811cd082403c7"
     }
   }

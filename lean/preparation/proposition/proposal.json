@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every field $K$ and every integer $m\\ge 2$",
+      "id": "field-and-arity",
+      "lean_fragment": "∀ (m : ℕ), 2 ≤ m →\n    ∀ (K : Type) [Field K]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "invariant under every permutation of the input slots.",
+      "id": "finite-symmetric-source",
+      "lean_fragment": "[FiniteDimensional K V] (μ : MultilinearMap K (fun _ : Fin m => V) V),\n      (∀ (σ : Equiv.Perm (Fin m)) (x : Fin m → V), μ (x ∘ σ) = μ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is symmetric and $E$ has a Hamel basis $(b_i)_{i\\in I}$ for which $\\nu(b_{i_1},\\ldots,b_{i_m})=0$ whenever the indices are not all equal.",
+      "id": "symmetric-hamel-target",
+      "lean_fragment": "∃ (E : Type 1) (_ : AddCommGroup E) (_ : Module K E)\n        (ν : MultilinearMap K (fun _ : Fin m => E) E),\n        (∀ (σ : Equiv.Perm (Fin m)) (x : Fin m → E), ν (x ∘ σ) = ν x) ∧\n        (∃ (ι : Type 2) (b : Module.Basis ι K E),\n          ∀ t : Fin m → ι, (∃ j k, t j ≠ t k) → ν (b ∘ t) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An embedding $f$ satisfies $f(\\mu(x_1,\\ldots,x_m))=\\nu(f(x_1),\\ldots,f(x_m))$ for all inputs.",
+      "id": "same-field-embedding",
+      "lean_fragment": "∃ f : V →ₗ[K] E, Function.Injective f ∧\n          ∀ x : Fin m → V, f (μ x) = ν (f ∘ x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-81a7f573b5fffd88ff775dc4f47ca97fab23dd99",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for a same-field, product-preserving injection for every finite-dimensional source and every arity at least two. Over F₃, a four-ary product on F₃² violates an exchange identity forced by every Hamel natural basis. For characteristic zero or p > m, the pinned finite-envelope results give existence.",
+      "credit": "Costoya, Fernández Ouaridi and Viruel posed Question 4.7. Kaygorodov, Martín González and Viruel repeated the embedding question in Question 43. Randriambololona gave the Frobenius exchange criterion for symmetric multilinear algorithms. TrureTuring formalized the four-ary obstruction and the field-size results.",
+      "motivation": "The binary theorem shows that commutative algebras embed into evolution algebras. The higher-arity question asks how far that existence theorem extends to symmetric multilinear products.",
+      "statement": "For every field $K$ and every integer $m\\ge 2$, does every finite-dimensional commutative $m$-ary $K$-algebra admit an injective $K$-linear map into an $m$-ary evolution $K$-algebra that preserves the $m$-ary product?",
+      "title": "Embedding commutative m-ary algebras into m-ary evolution algebras over arbitrary fields (Q4.7 and Q43)"
+    },
+    "zh": {
+      "contribution": "冻结命题对任意域和每个至少为二的元数询问有限维源的同域保乘法单射。F₃² 上的四元乘法违反了任意 Hamel 自然基强制的 Frobenius 交换恒等式。固定上游的有限维包络定理给出特征零或 p > m 时的肯定结论。",
+      "credit": "Costoya、Fernández Ouaridi 和 Viruel 在第 4.7 问提出嵌入问题。Kaygorodov、Martín González 和 Viruel 在第 43 问重述这一嵌入问题。Randriambololona 给出对称多线性算法的 Frobenius 交换判据。TrureTuring 形式化了四元反例和域大小结论。",
+      "motivation": "二元嵌入定理表明交换代数可以嵌入演化代数。这个问题考察该构造推广到对称多线性乘法时的适用范围。",
+      "statement": "对任意域 $K$ 和任意整数 $m\\ge 2$，每个有限维交换 $m$ 元 $K$ 代数是否都存在到某个 $m$ 元演化 $K$ 代数的单射 $K$ 线性映射，且该映射保持 $m$ 元乘法？",
+      "title": "任意域上的交换 m 元代数能否嵌入 m 元演化代数（第 4.7 问与第 43 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-023639-C9B1-CommutativeMAryEvolutionEmbedding",
+  "review_scope": {
+    "boundary_cases": "Arity two and the zero-dimensional source are included. For a field of order q the pinned positive bound includes m = q. The explicit obstruction has m = 4 and q = 3.",
+    "correspondence": {
+      "conclusion": "For every such source there is a target with symmetric product and a Hamel natural basis, together with a same-field linear injection intertwining the products.",
+      "correspondence": "The universal binders are the source data. The target is existential, in Type 1 with basis index in Type 2. Its multilinearity, symmetry, natural basis and injective multiplicative map are expressed directly.",
+      "definitions": "Symmetric m-linear products model commutative m-ary algebras. A Hamel natural basis has zero product on every nonconstant basis tuple. The embedding is a same-field linear injection preserving all products.",
+      "hypotheses": "The arity is at least two. The scalar field is arbitrary and the source is finite-dimensional with symmetric product. Q4.7 says the arguments seem to extend ‘at least’ in characteristic zero or p > m.",
+      "reviewer": "site-review-0WPkmMCbX4IF564bICf1cokyhR62S6oU2nSvRHO5l9s",
+      "scope": "The submitted proposition records the broad embedding question. The adjacent characteristic qualification concerns the authors' proposed extension of their argument. The second interrogative of Q43 concerns graphs, automorphism group schemes and universality.",
+      "source_statement": "The embedding interrogative at arXiv:2609.32784v1, §4, Question 4.7, p. 11. Survey arXiv:2610.22248v1, §2.2.6, Question 43, p. 26, repeats it as the first interrogative and cites [42, Question 4.7]."
+    },
+    "dependencies": "Mathlib supplies vector spaces, finite dimension, multilinear maps and Hamel bases. At ae730907a652f2aa2eabd563a82c9a38e038b9d3 TrureTuring gives the finite-envelope equivalence, the unrestricted refutation, and the positive cases for infinite fields and m ≤ q.",
+    "domains": "The arities are natural numbers m ≥ 2. K and V are small types. The target carrier is Type 1 and its index is Type 2. The finite coordinate construction lifts these independently.",
+    "nonvacuity": "The two-dimensional symmetric product over F₃ has evaluations e₀ and zero on the two exchange tuples. In every natural-basis target they coincide, so injectivity would be violated.",
+    "preparer": "site-publication-81a7f573b5fffd88ff775dc4f47ca97fab23dd99",
+    "reviewer": "site-review-0WPkmMCbX4IF564bICf1cokyhR62S6oU2nSvRHO5l9s",
+    "source_sha256": "b2ec5ceb3e571f4a40d5430ac66257037126794eccb99a886d6fc516e76cfc34",
+    "target_digest": "eac6cf6ccdcf412b59d717210048aef12f4d91757c3d61d986c811cd082403c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Costoya",
+      "Amir Fernández Ouaridi",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2609.32784v1, §4, Q4.7, p. 11, embedding interrogative. Repeated in arXiv:2610.22248v1, §2.2.6, Q43, p. 26, first interrogative.",
+    "path": "README.md",
+    "prior_credit": "Costoya, Fernández Ouaridi and Viruel prove the binary embedding result in Theorem 2.1 and pose the m-ary question. Randriambololona provides the Frobenius exchange identity for symmetric multilinear algorithms in Appendix A.5 and the criterion in A.7. TrureTuring's FourAryFrobeniusObstruction.result at ae730907a652f2aa2eabd563a82c9a38e038b9d3 refutes unrestricted arity already with 2 ≠ 0 using a two-dimensional four-ary algebra over F₃. The same pinned revision proves existence over infinite fields and over finite fields of order q with m ≤ q, which gives the positive characteristic-zero or p > m case through SymmetricMultilinearAlgorithm.hasFiniteEvolutionEnvelope_of_infinite and hasFiniteEvolutionEnvelope_of_le_card.",
+    "revision": "81a7f573b5fffd88ff775dc4f47ca97fab23dd99",
+    "sha256": "b2ec5ceb3e571f4a40d5430ac66257037126794eccb99a886d6fc516e76cfc34"
+  },
+  "source_digest": "b2ec5ceb3e571f4a40d5430ac66257037126794eccb99a886d6fc516e76cfc34",
+  "sources": {
+    "README.md": {
+      "sha256": "b2ec5ceb3e571f4a40d5430ac66257037126794eccb99a886d6fc516e76cfc34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.LinearAlgebra.Multilinear.Basis\n\n/-- The first embedding question in arXiv:2609.32784v1, Q4.7 and\narXiv:2610.22248v1, Q43, over arbitrary fields and arities at least two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ), 2 ≤ m →\n    ∀ (K : Type) [Field K] (V : Type) [AddCommGroup V] [Module K V]\n      [FiniteDimensional K V] (μ : MultilinearMap K (fun _ : Fin m => V) V),\n      (∀ (σ : Equiv.Perm (Fin m)) (x : Fin m → V), μ (x ∘ σ) = μ x) →\n      ∃ (E : Type 1) (_ : AddCommGroup E) (_ : Module K E)\n        (ν : MultilinearMap K (fun _ : Fin m => E) E),\n        (∀ (σ : Equiv.Perm (Fin m)) (x : Fin m → E), ν (x ∘ σ) = ν x) ∧\n        (∃ (ι : Type 2) (b : Module.Basis ι K E),\n          ∀ t : Fin m → ι, (∃ j k, t j ≠ t k) → ν (b ∘ t) = 0) ∧\n        ∃ f : V →ₗ[K] E, Function.Injective f ∧\n          ∀ x : Fin m → V, f (μ x) = ν (f ∘ x)\n",
+    "state": "preparing",
+    "target_digest": "eac6cf6ccdcf412b59d717210048aef12f4d91757c3d61d986c811cd082403c7"
+  },
+  "target_id": "proposition"
+}
