@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-023639-C9B1-CommutativeMAryEvolutionEmbedding",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every field $K$ and every integer $m\\ge 2$, does every finite-dimensional commutative $m$-ary $K$-algebra admit an injective $K$-linear map into an $m$-ary evolution $K$-algebra that preserves the $m$-ary product?",
+          "title": "Embedding commutative m-ary algebras into m-ary evolution algebras over arbitrary fields (Q4.7 and Q43)",
+          "value": "The question tests how far the binary embedding theorem extends to symmetric multilinear products. A natural basis imposes identities on mixed inputs, and field size can determine whether all products of a given arity satisfy them."
+        },
+        "zh": {
+          "statement": "对任意域 $K$ 和任意整数 $m\\ge 2$，每个有限维交换 $m$ 元 $K$ 代数是否都存在到某个 $m$ 元演化 $K$ 代数的单射 $K$ 线性映射，且该映射保持 $m$ 元乘法？",
+          "title": "任意域上的交换 m 元代数能否嵌入 m 元演化代数（第 4.7 问与第 43 问）",
+          "value": "此问考察二元嵌入定理能在多大范围内推广到对称多线性乘法。自然基对混合输入施加恒等式，域的大小可以决定给定元数的所有乘法是否都满足这些恒等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cristina Costoya",
+          "Amir Fernández Ouaridi",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2609.32784v1, §4, Q4.7, p. 11, embedding interrogative. Repeated in arXiv:2610.22248v1, §2.2.6, Q43, p. 26, first interrogative.",
+        "path": "README.md",
+        "prior_credit": "Costoya, Fernández Ouaridi and Viruel prove the binary embedding result in Theorem 2.1 and pose the m-ary question. Randriambololona provides the Frobenius exchange identity for symmetric multilinear algorithms in Appendix A.5 and the criterion in A.7. TrureTuring's FourAryFrobeniusObstruction.result at ae730907a652f2aa2eabd563a82c9a38e038b9d3 refutes unrestricted arity already with 2 ≠ 0 using a two-dimensional four-ary algebra over F₃. The same pinned revision proves existence over infinite fields and over finite fields of order q with m ≤ q, which gives the positive characteristic-zero or p > m case through SymmetricMultilinearAlgorithm.hasFiniteEvolutionEnvelope_of_infinite and hasFiniteEvolutionEnvelope_of_le_card.",
+        "revision": "81a7f573b5fffd88ff775dc4f47ca97fab23dd99",
+        "sha256": "b2ec5ceb3e571f4a40d5430ac66257037126794eccb99a886d6fc516e76cfc34"
+      },
+      "state": "preparing",
+      "target_digest": "eac6cf6ccdcf412b59d717210048aef12f4d91757c3d61d986c811cd082403c7"
+    }
+  }
 }
