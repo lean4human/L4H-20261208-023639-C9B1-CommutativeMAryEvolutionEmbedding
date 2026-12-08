@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Arity two is included. The quantifiers also include all positive characteristics, including two and three.",
+      "clause": "field-and-arity",
+      "conclusion": "The same field and the same arity govern the target product and the embedding.",
+      "definitions": "The field instance supplies the scalar operations for both the source and the target.",
+      "dependencies": "The field and arity are fixed before the source data and remain fixed through the target data.",
+      "hypotheses": "The only constraints at this point are the lower bound on arity and the field axioms.",
+      "nonvacuity": "The hypotheses admit, among other examples, arity four over the field with three elements.",
+      "quantifiers": "For each natural arity at least two the statement ranges over every field, independently of the arity.",
+      "scope_and_credit": "Q4.7 qualifies the apparent reach of the paper's arguments with ‘at least’ in characteristic zero or p > m. The first interrogative of survey Q43 repeats the embedding question without a characteristic condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses allow zero-dimensional sources and the zero product. At arity two the condition is ordinary commutativity.",
+      "clause": "finite-symmetric-source",
+      "conclusion": "Every such symmetric source product is the product that the requested embedding must preserve on all input tuples.",
+      "definitions": "The index type Fin m gives exactly m inputs of type V. Equality after precomposition by a permutation expresses commutativity.",
+      "dependencies": "Finite dimensionality is used on the source. The symmetry clause depends on the selected product and the arity.",
+      "hypotheses": "AddCommGroup, Module and FiniteDimensional specify the source vector space, and the permutation identity specifies the admissible products.",
+      "nonvacuity": "On the coordinate plane over F₃ the four-term product with exactly one second-coordinate factor is symmetric and nonzero.",
+      "quantifiers": "For each finite-dimensional K-vector space the claim covers each multilinear product and every permutation of its m input slots.",
+      "scope_and_credit": "Finite dimensionality and commutativity are explicit in both Q4.7 and the first interrogative of Q43.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every vector has finite Hamel support even with an infinite index set. The frozen Lean target imposes no finite-dimensionality on E.",
+      "clause": "symmetric-hamel-target",
+      "conclusion": "There must be a basis on which every mixed tuple has zero product. The all-equal tuples may have arbitrary output vectors.",
+      "definitions": "Module.Basis is a Hamel basis. Two unequal indices in the tuple express exactly that the indices are not all equal.",
+      "dependencies": "The finite union of the supports of the images of a source basis gives a finite symmetric algorithm. A finite coordinate target is recovered from it using MultilinearEvolution.lean lines 112–165 and 228–260.",
+      "hypotheses": "The target is a K-vector space with an m-linear symmetric product. The carrier is in Type 1 and the Hamel index is in Type 2.",
+      "nonvacuity": "Finite coordinate spaces with diagonal multiplication furnish natural-basis targets, and ULift allows the carrier and index to fit the specified levels.",
+      "quantifiers": "The target carrier, product and basis are existential. The permutation identity and the vanishing condition cover all their input tuples.",
+      "scope_and_credit": "The finite-target convention of survey §1.1 gives equivalent existence for this source class. The equivalence and the independent universe lifts are in the pinned TrureTuring source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An embedding may have proper image. The embedding interrogative imposes no condition on products with inputs outside the image.",
+      "clause": "same-field-embedding",
+      "conclusion": "The map sends each source product to the target product of the images of all inputs.",
+      "definitions": "The notation V →ₗ[K] E gives a same-field linear map. Function.Injective makes it an embedding.",
+      "dependencies": "Each natural-basis target equates ν(x,x,x,y) and ν(x,y,y,y) over F₃, since every diagonal coefficient satisfies a³b = ab³.",
+      "hypotheses": "The source and target share their scalar field and arity, with their respective products fixed in the preceding clauses.",
+      "nonvacuity": "Injectivity makes the four-ary F₃ example decisive because the two source evaluations e₀ and zero have distinct images.",
+      "quantifiers": "For the selected source and target there exists a linear map. The multiplication identity must hold for every m-tuple of source vectors.",
+      "scope_and_credit": "Randriambololona Appendix A.5 supplies Frobenius exchange. TrureTuring's FourAryFrobeniusObstruction.result applies it to the embedding question at the pinned revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a4046cd76664308156eaecc7199fbb302a91fa0997996c4f0ac74efc82540202",
+  "repository": "lean4human/L4H-20261208-023639-C9B1-CommutativeMAryEvolutionEmbedding",
+  "reviewer_operation": "site-review-0WPkmMCbX4IF564bICf1cokyhR62S6oU2nSvRHO5l9s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked both cited PDFs against the frozen manuscript and Lean file. The four clauses account for the quantified field and arity, finite-dimensional symmetric source, symmetric Hamel natural-basis target, and injective product-preserving linear map. The survey's finite-dimensional convention is equivalent by passage through a finite symmetric multilinear algorithm. Q4.7's wording about characteristic zero or p > m is retained, together with the survey's separate second interrogative. The pinned four-ary F₃ result answers the unrestricted embedding statement, including if one also assumes 2 ≠ 0.",
+  "source_digest": "b2ec5ceb3e571f4a40d5430ac66257037126794eccb99a886d6fc516e76cfc34",
+  "target_id": "proposition"
+}
